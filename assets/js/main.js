@@ -114,13 +114,6 @@ var f = d.createElement('iframe'); f.src = b.dataset.map; f.title = 'Localisatio
 f.referrerPolicy = 'no-referrer-when-downgrade'; b.replaceWith(f);
 });
 });
-var rv = $$('.rv');
-if ('IntersectionObserver' in w && rv.length) {
-var io = new IntersectionObserver(function (es) {
-es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { rootMargin: '0px 0px -8% 0px' });
-rv.forEach(function (el) { io.observe(el); });
-} else rv.forEach(function (el) { el.classList.add('in'); });
 d.addEventListener('click', function (e) {
 var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"]');
 if (a && w.gtag) w.gtag('event', 'contact_click', { link_url: a.href });
